@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- User Type Selection -->
+        <div id="userTypeSection" class="section">
+            <h2>Welcome to Online Auction</h2>
+            <h3>Are you a buyer or seller?</h3>
+            <div class="choice-buttons">
+                <button onclick="selectUserType('buyer')">I'm a Buyer</button>
+                <button onclick="selectUserType('seller')">I'm a Seller</button>
+            </div>
+        </div>
+
+        <!-- Buyer Category Selection -->
+        <div id="buyerCategorySection" class="section hidden">
+            <h2>What are you looking for?</h2>
+            <div class="choice-buttons">
+                <button onclick="selectCategory('antique')">Antique Items</button>
+                <button onclick="selectCategory('regular')">Daily Goods</button>
+            </div>
+        </div>
+
+        <!-- Product List Section -->
+        <div id="productListSection" class="section hidden">
+            <h2 id="productListTitle">Available Products</h2>
+            <button class="back-button" onclick="goBack()">← Back</button>
+            <div id="productList" class="product-grid"></div>
+        </div>
+
+        <!-- Seller Guide Section -->
+        <div id="sellerGuideSection" class="section hidden">
+            <h2>How to Sell Your Product</h2>
+            <div class="guide-steps">
+                <div class="step">
+                    <h3>Step 1: Product Details</h3>
+                    <p>Fill in basic information about your product:</p>
+                    <ul>
+                        <li>Product Name</li>
+                        <li>Description</li>
+                        <li>Category (Antique or Daily Goods)</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <h3>Step 2: Pricing & Duration</h3>
+                    <p>Set your auction parameters:</p>
+                    <ul>
+                        <li>Starting Price</li>
+                        <li>Auction Duration</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <h3>Step 3: Add Photos</h3>
+                    <p>Upload clear photos of your product</p>
+                </div>
+            </div>
+            <button class="proceed-button" onclick="showSellForm()">Proceed to Listing</button>
+        </div>
+
+        <!-- Seller Form Section -->
+        <div id="sellerFormSection" class="section hidden">
+            <h2>List Your Product</h2>
+            <button class="back-button" onclick="goBack()">← Back</button>
+            <form id="sellForm">
+                <input type="text" id="productName" placeholder="Product Name" required>
+                <textarea id="productDescription" placeholder="Product Description" required></textarea>
+                <select id="productType">
+                    <option value="">Select Category</option>
+                    <option value="antique">Antique</option>
+                    <option value="regular">Daily Goods</option>
+                </select>
+                <input type="number" id="startingPrice" placeholder="Starting Price" required>
+                <input type="number" id="duration" placeholder="Auction Duration (hours)" required>
+                <div class="file-upload">
+                    <label for="productImage">Upload Product Images</label>
+                    <input type="file" id="productImage" accept="image/*" required>
+                </div>
+                <button type="submit">List Product</button>
+            </form>
+        </div>
+
+        <!-- Bidding Modal -->
+        <div id="biddingModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Place Your Bid</h3>
+                <div id="productDetails"></div>
+                <div id="timer"></div>
+                <form id="bidForm">
+                    <input type="number" id="bidAmount" placeholder="Your Bid Amount" required>
+                    <button type="submit">Place Bid</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
